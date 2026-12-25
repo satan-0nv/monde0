@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "monde0:entite_303",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/monde0/entite_303"
+      },
+      "geometry": {
+        "default": "geometry.monde0.entite_303"
+      },
+      "animations": {
+        "regard": "animation.monde0.regard",
+        "marche": "animation.monde0.marche",
+        "souffle": "animation.monde0.souffle",
+        "bras_tendus": "animation.monde0.bras_tendus"
+      },
+      "scripts": {
+        "animate": [
+          "regard",
+          "marche",
+          "souffle",
+          {
+            "bras_tendus": "query.property('monde0:actif')"
+          }
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.monde0": "!query.property('monde0:fantome')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#d6d6d4",
+        "overlay_color": "#ff0c0c"
+      }
+    }
+  }
+}

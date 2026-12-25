@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "monde0:dormeur",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/monde0/dormeur"
+      },
+      "geometry": {
+        "default": "geometry.monde0.dormeur"
+      },
+      "animations": {
+        "marche": "animation.monde0.marche",
+        "souffle": "animation.monde0.souffle",
+        "spasme": "animation.monde0.spasme",
+        "bras_tendus": "animation.monde0.bras_tendus"
+      },
+      "scripts": {
+        "animate": [
+          "marche",
+          "souffle",
+          "spasme",
+          {
+            "bras_tendus": "query.property('monde0:actif')"
+          }
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.monde0": "!query.property('monde0:fantome')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#b0ac94",
+        "overlay_color": "#0c0a0b"
+      }
+    }
+  }
+}

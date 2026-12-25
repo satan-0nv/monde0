@@ -1,0 +1,45 @@
+{
+  "resource_pack_name": "monde0",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "monde0_talkie": {
+      "textures": "textures/items/monde0/talkie"
+    },
+    "monde0_detecteur": {
+      "textures": "textures/items/monde0/detecteur"
+    },
+    "monde0_calmants": {
+      "textures": "textures/items/monde0/calmants"
+    },
+    "monde0_sel": {
+      "textures": "textures/items/monde0/sel"
+    },
+    "monde0_leurre": {
+      "textures": "textures/items/monde0/leurre"
+    },
+    "monde0_lame": {
+      "textures": "textures/items/monde0/lame"
+    },
+    "monde0_lampe": {
+      "textures": "textures/items/monde0/lampe"
+    },
+    "monde0_pile": {
+      "textures": "textures/items/monde0/pile"
+    },
+    "monde0_badge_303": {
+      "textures": "textures/items/monde0/badge_303"
+    },
+    "monde0_fragment": {
+      "textures": "textures/items/monde0/fragment"
+    },
+    "monde0_archive": {
+      "textures": "textures/items/monde0/archive"
+    },
+    "monde0_veilleuse": {
+      "textures": "textures/items/monde0/veilleuse"
+    },
+    "monde0_disque_zero": {
+      "textures": "textures/items/monde0/disque_zero"
+    }
+  }
+}

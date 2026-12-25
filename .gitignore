@@ -1,0 +1,7 @@
+# sauvegardes de mondes et paquet (le .mcaddon est dans les Releases)
+sauvegarde_*/
+*.mcaddon
+*.mcworld
+# skins personnels des joueurs
+skins/*.png
+__pycache__/

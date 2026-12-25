@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "monde0:glas",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/monde0/glas"
+      },
+      "geometry": {
+        "default": "geometry.monde0.glas"
+      },
+      "animations": {
+        "marche_lente": "animation.monde0.marche_lente",
+        "glas": "animation.monde0.glas"
+      },
+      "scripts": {
+        "animate": [
+          "marche_lente",
+          "glas"
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.monde0": "!query.property('monde0:fantome')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#4a3c30",
+        "overlay_color": "#c8a040"
+      }
+    }
+  }
+}

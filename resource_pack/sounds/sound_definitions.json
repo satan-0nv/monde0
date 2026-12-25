@@ -1,0 +1,628 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "monde0.drone_1": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/drone_1",
+          "volume": 0.8,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.drone_2": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/drone_2",
+          "volume": 0.85,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.drone_3": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/drone_3",
+          "volume": 0.9,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.battement": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/battement",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.battement_long": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/battement_long",
+          "volume": 1,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.infra": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/infra",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.montee": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/montee",
+          "volume": 0.9,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.sursaut": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/sursaut",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.silence_coupe": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/silence_coupe",
+          "volume": 0.8,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.erreur": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/erreur",
+          "volume": 0.55,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.voix_inverse": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/voix_inverse",
+          "volume": 0.9,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.poursuite": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/poursuite",
+          "volume": 0.8,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.finale": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/finale",
+          "volume": 0.85,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.apaisement": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/apaisement",
+          "volume": 0.8,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.grondement": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/grondement",
+          "volume": 1
+        }
+      ],
+      "min_distance": 12.8,
+      "max_distance": 64
+    },
+    "monde0.impact": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/impact",
+          "volume": 1
+        }
+      ],
+      "min_distance": 16.0,
+      "max_distance": 80
+    },
+    "monde0.corne": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/corne",
+          "volume": 1
+        }
+      ],
+      "min_distance": 32.0,
+      "max_distance": 160
+    },
+    "monde0.cloche": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/cloche",
+          "volume": 1
+        }
+      ],
+      "min_distance": 19.2,
+      "max_distance": 96
+    },
+    "monde0.pas_geant": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/pas_geant",
+          "volume": 1
+        }
+      ],
+      "min_distance": 22.0,
+      "max_distance": 110
+    },
+    "monde0.respiration": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/respiration",
+          "volume": 0.9
+        }
+      ],
+      "min_distance": 2.8,
+      "max_distance": 14
+    },
+    "monde0.murmures": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/murmures",
+          "volume": 0.8
+        }
+      ],
+      "min_distance": 4.0,
+      "max_distance": 20
+    },
+    "monde0.statique": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/statique",
+          "volume": 0.6
+        }
+      ],
+      "min_distance": 4.8,
+      "max_distance": 24
+    },
+    "monde0.glitch": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/glitch",
+          "volume": 0.55
+        }
+      ],
+      "min_distance": 5.6,
+      "max_distance": 28
+    },
+    "monde0.cri_aigu": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/cri_aigu",
+          "volume": 0.95
+        }
+      ],
+      "min_distance": 11.2,
+      "max_distance": 56
+    },
+    "monde0.cri_grave": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/cri_grave",
+          "volume": 1
+        }
+      ],
+      "min_distance": 12.8,
+      "max_distance": 64
+    },
+    "monde0.pleurs": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/pleurs",
+          "volume": 0.85
+        }
+      ],
+      "min_distance": 6.8,
+      "max_distance": 34
+    },
+    "monde0.rire": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/rire",
+          "volume": 0.9
+        }
+      ],
+      "min_distance": 7.2,
+      "max_distance": 36
+    },
+    "monde0.cliquetis": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/cliquetis",
+          "volume": 0.9
+        }
+      ],
+      "min_distance": 5.6,
+      "max_distance": 28
+    },
+    "monde0.grincement": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/monde0/grincement",
+          "volume": 0.8
+        }
+      ],
+      "min_distance": 5.6,
+      "max_distance": 28
+    },
+    "monde0.couche_1": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/couche_1",
+          "volume": 0.7,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.couche_2": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/couche_2",
+          "volume": 0.8,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.couche_3": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/couche_3",
+          "volume": 0.55,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.neon": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/neon",
+          "volume": 0.3,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.telephone": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/monde0/telephone",
+          "volume": 0.8
+        }
+      ],
+      "min_distance": 9.6,
+      "max_distance": 48
+    },
+    "monde0.berceuse": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/berceuse",
+          "volume": 0.8
+        }
+      ],
+      "min_distance": 8.0,
+      "max_distance": 40
+    },
+    "monde0.cri_loin": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/cri_loin",
+          "volume": 1
+        }
+      ],
+      "min_distance": 24.0,
+      "max_distance": 120
+    },
+    "monde0.tambours": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/tambours",
+          "volume": 1
+        }
+      ],
+      "min_distance": 18.0,
+      "max_distance": 90
+    },
+    "monde0.alarme": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/alarme",
+          "volume": 0.6,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.oreille": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/oreille",
+          "volume": 1
+        }
+      ],
+      "min_distance": 1.6,
+      "max_distance": 8
+    },
+    "monde0.neon_mort": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/neon_mort",
+          "volume": 0.9,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.glas": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/glas",
+          "volume": 1
+        }
+      ],
+      "min_distance": 30.0,
+      "max_distance": 150
+    },
+    "monde0.radio": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/radio",
+          "volume": 0.9
+        }
+      ],
+      "min_distance": 12.0,
+      "max_distance": 60
+    },
+    "monde0.chien": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/chien",
+          "volume": 0.95
+        }
+      ],
+      "min_distance": 6.4,
+      "max_distance": 32
+    },
+    "monde0.os": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/os",
+          "volume": 0.95
+        }
+      ],
+      "min_distance": 5.2,
+      "max_distance": 26
+    },
+    "monde0.griffes": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/griffes",
+          "volume": 0.9
+        }
+      ],
+      "min_distance": 6.0,
+      "max_distance": 30
+    },
+    "monde0.lampe_clic": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/monde0/lampe_clic",
+          "volume": 0.7
+        }
+      ],
+      "min_distance": 2.4,
+      "max_distance": 12
+    },
+    "monde0.lampe_gresille": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/monde0/lampe_gresille",
+          "volume": 0.6
+        }
+      ],
+      "min_distance": 2.8,
+      "max_distance": 14
+    },
+    "monde0.acouphene": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/acouphene",
+          "volume": 0.7,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.voix_tete": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/voix_tete",
+          "volume": 1
+        }
+      ],
+      "min_distance": 2.0,
+      "max_distance": 10
+    },
+    "monde0.crise": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/crise",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.hurlement": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/hurlement",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.strident": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/strident",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.passage": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/passage",
+          "volume": 1
+        }
+      ],
+      "min_distance": 5.2,
+      "max_distance": 26
+    },
+    "monde0.coup_sourd": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/monde0/coup_sourd_1",
+          "volume": 1
+        },
+        {
+          "name": "sounds/monde0/coup_sourd_2",
+          "volume": 1
+        },
+        {
+          "name": "sounds/monde0/coup_sourd_3",
+          "volume": 1
+        }
+      ],
+      "min_distance": 11.2,
+      "max_distance": 56
+    },
+    "monde0.toc_mur": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/monde0/toc_mur_1",
+          "volume": 1
+        },
+        {
+          "name": "sounds/monde0/toc_mur_2",
+          "volume": 1
+        },
+        {
+          "name": "sounds/monde0/toc_mur_3",
+          "volume": 1
+        }
+      ],
+      "min_distance": 6.4,
+      "max_distance": 32
+    },
+    "monde0.pas": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/pas_1",
+          "volume": 0.9
+        },
+        {
+          "name": "sounds/monde0/pas_2",
+          "volume": 0.9
+        }
+      ],
+      "min_distance": 4.8,
+      "max_distance": 24
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.40",
+  "monde0:bloc_corrompu": {
+    "sound": "stone"
+  },
+  "monde0:bloc_statique": {
+    "sound": "stone"
+  },
+  "monde0:noyau": {
+    "sound": "stone"
+  },
+  "monde0:bloc_vide": {
+    "sound": "stone"
+  },
+  "monde0:souvenir": {
+    "sound": "stone"
+  },
+  "monde0:papier_jaune": {
+    "sound": "cloth"
+  },
+  "monde0:moquette": {
+    "sound": "cloth"
+  },
+  "monde0:dalle_plafond": {
+    "sound": "stone"
+  },
+  "monde0:neon": {
+    "sound": "stone"
+  },
+  "monde0:sortie": {
+    "sound": "stone"
+  },
+  "monde0:porte_bureau": {
+    "sound": "stone"
+  },
+  "monde0:terminal": {
+    "sound": "stone"
+  },
+  "monde0:ecran": {
+    "sound": "stone"
+  },
+  "monde0:mur_bureau": {
+    "sound": "stone"
+  },
+  "monde0:serveur": {
+    "sound": "stone"
+  },
+  "monde0:armoire": {
+    "sound": "wood"
+  }
+}

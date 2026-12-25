@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "monde0:rampant",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/monde0/rampant"
+      },
+      "geometry": {
+        "default": "geometry.monde0.rampant"
+      },
+      "animations": {
+        "regard": "animation.monde0.regard",
+        "rampe": "animation.monde0.rampe"
+      },
+      "scripts": {
+        "animate": [
+          "regard",
+          "rampe"
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.monde0": "!query.property('monde0:fantome')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#968e84",
+        "overlay_color": "#5c4e42"
+      }
+    }
+  }
+}

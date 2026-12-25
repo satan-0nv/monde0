@@ -1,0 +1,45 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "MONDE 0 - Null Chat",
+    "description": "Null reads what you type / null lit ce que vous écrivez. Needs the \"Beta APIs\" experiment / demande l'expérience « API bêta ».",
+    "uuid": "9d3b6a0e-5c1f-4c0b-9a57-0c404303c001",
+    "version": [
+      1,
+      7,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/pont.js",
+      "uuid": "9d3b6a0e-5c1f-4c0b-9a57-0c404303c002",
+      "version": [
+        1,
+        7,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "beta"
+    },
+    {
+      "uuid": "9d3b6a0e-5c1f-4c0b-9a57-0c404303a001",
+      "version": [
+        1,
+        7,
+        0
+      ]
+    }
+  ]
+}

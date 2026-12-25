@@ -1,0 +1,39 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.monde0": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.monde0_copie": {
+      "arrays": {
+        "geometries": {
+          "Array.corps": [
+            "Geometry.default"
+          ]
+        },
+        "textures": {
+          "Array.peaux": [
+            "Texture.default"
+          ]
+        }
+      },
+      "geometry": "Array.corps[query.property('monde0:skin')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.peaux[query.property('monde0:skin')]"
+      ]
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "monde0:null": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.respiration",
+          "hurt": "monde0.statique",
+          "death": "monde0.cri_grave"
+        }
+      },
+      "monde0:homme_blanc": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.murmures",
+          "hurt": "monde0.coup_sourd",
+          "death": "monde0.cri_aigu"
+        }
+      },
+      "monde0:erreur_404": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.glitch",
+          "hurt": "monde0.statique",
+          "death": "monde0.glitch"
+        }
+      },
+      "monde0:herobrine": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.murmures",
+          "hurt": "monde0.coup_sourd",
+          "death": "monde0.cri_grave"
+        }
+      },
+      "monde0:entite_303": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.statique",
+          "hurt": "monde0.coup_sourd",
+          "death": "monde0.glitch"
+        }
+      },
+      "monde0:rampant": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.cliquetis",
+          "hurt": "monde0.cliquetis",
+          "death": "monde0.cri_aigu"
+        }
+      },
+      "monde0:copie": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.respiration",
+          "hurt": "monde0.coup_sourd",
+          "death": "monde0.cri_aigu"
+        }
+      },
+      "monde0:sourire": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.rire",
+          "hurt": "monde0.rire",
+          "death": "monde0.cri_aigu"
+        }
+      },
+      "monde0:dormeur": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.respiration",
+          "hurt": "monde0.murmures",
+          "death": "monde0.cri_aigu"
+        }
+      },
+      "monde0:ecouteur": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.cliquetis",
+          "hurt": "monde0.coup_sourd",
+          "death": "monde0.cri_grave"
+        }
+      },
+      "monde0:vache_creuse": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.respiration",
+          "hurt": "monde0.cri_grave",
+          "death": "monde0.cri_grave"
+        }
+      },
+      "monde0:enfant": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.pleurs",
+          "hurt": "monde0.pleurs",
+          "death": "monde0.cri_aigu"
+        }
+      },
+      "monde0:smile_dog": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.chien",
+          "hurt": "monde0.chien",
+          "death": "monde0.cri_aigu"
+        }
+      },
+      "monde0:rake": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.os",
+          "hurt": "monde0.os",
+          "death": "monde0.cri_aigu"
+        }
+      },
+      "monde0:entite_422": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.statique",
+          "hurt": "monde0.glitch",
+          "death": "monde0.glitch"
+        }
+      },
+      "monde0:glas": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.grincement",
+          "hurt": "monde0.impact",
+          "death": "monde0.glas"
+        }
+      },
+      "monde0:geant": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.05
+        ],
+        "events": {
+          "ambient": "monde0.corne",
+          "hurt": "monde0.impact",
+          "death": "monde0.corne"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "monde0:souvenir",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "monde0_souvenir",
+          "render_method": "opaque",
+          "face_dimming": true
+        }
+      },
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:light_emission": 3,
+      "minecraft:map_color": "#807040",
+      "monde0:touche": {}
+    }
+  }
+}

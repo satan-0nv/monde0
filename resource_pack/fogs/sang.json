@@ -1,0 +1,28 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "monde0:sang"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 4,
+        "fog_end": 46,
+        "fog_color": "#4a0404",
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_start": 4,
+        "fog_end": 46,
+        "fog_color": "#4a0404",
+        "render_distance_type": "fixed"
+      },
+      "water": {
+        "fog_start": 4,
+        "fog_end": 20,
+        "fog_color": "#4a0404",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

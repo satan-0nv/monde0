@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "monde0:copie",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/monde0/copie"
+      },
+      "geometry": {
+        "default": "geometry.monde0.copie"
+      },
+      "animations": {
+        "regard": "animation.monde0.regard",
+        "marche": "animation.monde0.marche_joueur",
+        "spasme": "animation.monde0.spasme",
+        "bras_tendus": "animation.monde0.bras_tendus_joueur",
+        "accroupi": "animation.monde0.accroupi_joueur"
+      },
+      "scripts": {
+        "animate": [
+          "regard",
+          "marche",
+          "spasme",
+          {
+            "bras_tendus": "query.property('monde0:actif')"
+          },
+          {
+            "accroupi": "query.property('monde0:accroupi')"
+          }
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.monde0_copie": "!query.property('monde0:fantome')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#009696",
+        "overlay_color": "#be8c74"
+      },
+      "enable_attachables": true
+    }
+  }
+}

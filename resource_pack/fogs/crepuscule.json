@@ -1,0 +1,28 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "monde0:crepuscule"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 12,
+        "fog_end": 72,
+        "fog_color": "#1b1c2b",
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_start": 12,
+        "fog_end": 72,
+        "fog_color": "#1b1c2b",
+        "render_distance_type": "fixed"
+      },
+      "water": {
+        "fog_start": 12,
+        "fog_end": 20,
+        "fog_color": "#1b1c2b",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

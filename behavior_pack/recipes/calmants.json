@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "monde0:calmants"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "S",
+      "F",
+      "P"
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:sugar"
+      },
+      "F": {
+        "item": "minecraft:poppy"
+      },
+      "P": {
+        "item": "minecraft:paper"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:sugar"
+      }
+    ],
+    "result": {
+      "item": "monde0:calmants",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "resource_pack_name": "monde0",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "monde0_bloc_corrompu": {
+      "textures": "textures/blocks/monde0/bloc_corrompu"
+    },
+    "monde0_bloc_statique": {
+      "textures": "textures/blocks/monde0/bloc_statique"
+    },
+    "monde0_noyau": {
+      "textures": "textures/blocks/monde0/noyau"
+    },
+    "monde0_bloc_vide": {
+      "textures": "textures/blocks/monde0/bloc_vide"
+    },
+    "monde0_souvenir": {
+      "textures": "textures/blocks/monde0/souvenir"
+    },
+    "monde0_papier_jaune": {
+      "textures": "textures/blocks/monde0/papier_jaune"
+    },
+    "monde0_moquette": {
+      "textures": "textures/blocks/monde0/moquette"
+    },
+    "monde0_dalle_plafond": {
+      "textures": "textures/blocks/monde0/dalle_plafond"
+    },
+    "monde0_neon": {
+      "textures": "textures/blocks/monde0/neon"
+    },
+    "monde0_sortie": {
+      "textures": "textures/blocks/monde0/sortie"
+    },
+    "monde0_porte_bureau": {
+      "textures": "textures/blocks/monde0/porte_bureau"
+    },
+    "monde0_terminal": {
+      "textures": "textures/blocks/monde0/terminal"
+    },
+    "monde0_ecran": {
+      "textures": "textures/blocks/monde0/ecran"
+    },
+    "monde0_mur_bureau": {
+      "textures": "textures/blocks/monde0/mur_bureau"
+    },
+    "monde0_serveur": {
+      "textures": "textures/blocks/monde0/serveur"
+    },
+    "monde0_armoire": {
+      "textures": "textures/blocks/monde0/armoire"
+    }
+  }
+}

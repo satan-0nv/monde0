@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "monde0:leurre",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "monde0_leurre",
+      "minecraft:max_stack_size": 16,
+      "minecraft:display_name": {
+        "value": "item.monde0:leurre.name"
+      }
+    }
+  }
+}

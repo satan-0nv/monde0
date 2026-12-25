@@ -1,0 +1,8 @@
+[
+  {
+    "flipbook_texture": "textures/blocks/monde0/bloc_statique",
+    "atlas_tile": "monde0_bloc_statique",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  }
+]

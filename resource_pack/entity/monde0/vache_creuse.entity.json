@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "monde0:vache_creuse",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/monde0/vache_creuse"
+      },
+      "geometry": {
+        "default": "geometry.monde0.vache_creuse"
+      },
+      "animations": {
+        "regard": "animation.monde0.regard",
+        "marche": "animation.monde0.marche",
+        "debout": "animation.monde0.debout"
+      },
+      "scripts": {
+        "animate": [
+          "regard",
+          {
+            "marche": "!query.property('monde0:actif')"
+          },
+          "debout"
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.monde0": "!query.property('monde0:fantome')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#4a3224",
+        "overlay_color": "#d4cec6"
+      }
+    }
+  }
+}

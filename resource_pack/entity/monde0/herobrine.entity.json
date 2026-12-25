@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "monde0:herobrine",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/monde0/herobrine"
+      },
+      "geometry": {
+        "default": "geometry.monde0.herobrine"
+      },
+      "animations": {
+        "regard": "animation.monde0.regard",
+        "marche": "animation.monde0.marche",
+        "souffle": "animation.monde0.souffle"
+      },
+      "scripts": {
+        "animate": [
+          "regard",
+          "marche",
+          "souffle"
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.monde0": "!query.property('monde0:fantome')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#00a0a0",
+        "overlay_color": "#ffffff"
+      }
+    }
+  }
+}

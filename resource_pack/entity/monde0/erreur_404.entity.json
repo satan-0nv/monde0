@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "monde0:erreur_404",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/monde0/erreur_404"
+      },
+      "geometry": {
+        "default": "geometry.monde0.erreur_404"
+      },
+      "animations": {
+        "regard": "animation.monde0.regard",
+        "marche": "animation.monde0.marche",
+        "glitch": "animation.monde0.glitch"
+      },
+      "scripts": {
+        "animate": [
+          "regard",
+          "marche",
+          "glitch"
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.monde0": "!query.property('monde0:fantome')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#f800f8",
+        "overlay_color": "#000000"
+      }
+    }
+  }
+}

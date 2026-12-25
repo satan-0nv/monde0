@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "monde0:ecouteur",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/monde0/ecouteur"
+      },
+      "geometry": {
+        "default": "geometry.monde0.ecouteur"
+      },
+      "animations": {
+        "marche": "animation.monde0.marche",
+        "souffle": "animation.monde0.souffle",
+        "bras_tendus": "animation.monde0.bras_tendus"
+      },
+      "scripts": {
+        "animate": [
+          "marche",
+          "souffle",
+          {
+            "bras_tendus": "query.property('monde0:actif')"
+          }
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.monde0": "!query.property('monde0:fantome')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#5c4e42",
+        "overlay_color": "#1c0204"
+      }
+    }
+  }
+}

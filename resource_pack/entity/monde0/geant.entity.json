@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "monde0:geant",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/monde0/geant"
+      },
+      "geometry": {
+        "default": "geometry.monde0.geant"
+      },
+      "animations": {
+        "marche_lente": "animation.monde0.marche_lente",
+        "souffle": "animation.monde0.souffle"
+      },
+      "scripts": {
+        "animate": [
+          "marche_lente",
+          "souffle"
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.monde0": "!query.property('monde0:fantome')"
+        }
+      ],
+      "spawn_egg": {
+        "base_color": "#262120",
+        "overlay_color": "#ffe296"
+      }
+    }
+  }
+}
