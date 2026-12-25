@@ -75,16 +75,6 @@
         }
       ]
     },
-    "monde0.sursaut": {
-      "category": "hostile",
-      "sounds": [
-        {
-          "name": "sounds/monde0/sursaut",
-          "volume": 1,
-          "is3D": false
-        }
-      ]
-    },
     "monde0.silence_coupe": {
       "category": "ambient",
       "sounds": [
@@ -540,21 +530,21 @@
         }
       ]
     },
+    "monde0.souffle_noir": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/souffle_noir",
+          "volume": 0.75,
+          "is3D": false
+        }
+      ]
+    },
     "monde0.hurlement": {
       "category": "hostile",
       "sounds": [
         {
           "name": "sounds/monde0/hurlement",
-          "volume": 1,
-          "is3D": false
-        }
-      ]
-    },
-    "monde0.strident": {
-      "category": "hostile",
-      "sounds": [
-        {
-          "name": "sounds/monde0/strident",
           "volume": 1,
           "is3D": false
         }
@@ -623,6 +613,686 @@
       ],
       "min_distance": 4.8,
       "max_distance": 24
+    },
+    "monde0.fracas_null": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_null",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_herobrine": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_herobrine",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_homme_blanc": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_homme_blanc",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_copie": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_copie",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_sourire": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_sourire",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_erreur_404": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_erreur_404",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_ecouteur": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_ecouteur",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_enfant": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_enfant",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_dormeur": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_dormeur",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_rampant": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_rampant",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_vache_creuse": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_vache_creuse",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_entite_303": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_entite_303",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_geant": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_geant",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_statique": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_statique",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_rake": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_rake",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_entite_422": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_entite_422",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_smile_dog": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_smile_dog",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.fracas_glas": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/monde0/fracas_glas",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_blaze_death": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/blaze/death",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_cow_moody_death1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/cow/moody/death1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_creaking_activate": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/creaking/activate",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_creaking_attack1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/creaking/attack1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_creaking_attack2": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/creaking/attack2",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_creaking_attack4": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/creaking/attack4",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_creaking_death": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/creaking/death",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_creaking_twitch": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/creaking/twitch",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_enderdragon_growl1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/enderdragon/growl1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_enderdragon_growl2": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/enderdragon/growl2",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_endermen_death": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/endermen/death",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_ghast_death": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/ghast/death",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_ghast_scream4": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/ghast/scream4",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_goat_scream2": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/goat/scream2",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_goat_screaming_death2": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/goat/screaming_death2",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_goat_screaming_death3": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/goat/screaming_death3",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_guardian_elder_death": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/guardian/elder_death",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_guardian_elder_idle3": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/guardian/elder_idle3",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_guardian_guardian_death": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/guardian/guardian_death",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_hoglin_death1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/hoglin/death1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_hoglin_death2": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/hoglin/death2",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_hoglin_death3": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/hoglin/death3",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_hoglin_howl2": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/hoglin/howl2",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_hoglin_howl3": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/hoglin/howl3",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_hoglin_howl5": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/hoglin/howl5",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_hoglin_retreat1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/hoglin/retreat1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_phantom_death3": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/phantom/death3",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_pillager_celebrate2": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/pillager/celebrate2",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_pillager_celebrate3": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/pillager/celebrate3",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_pillager_death1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/pillager/death1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_pillager_horn_celebrate": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/pillager/horn_celebrate",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_polarbear_death1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/polarbear/death1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_ravager_death2": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/ravager/death2",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_ravager_death3": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/ravager/death3",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_ravager_roar1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/ravager/roar1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_ravager_roar3": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/ravager/roar3",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_ravager_roar4": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/ravager/roar4",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_spider_death": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/spider/death",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_warden_angry_1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/warden/angry_1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_warden_death_1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/warden/death_1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_warden_death_2": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/warden/death_2",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_warden_roar_1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/warden/roar_1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_warden_roar_2": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/warden/roar_2",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_warden_roar_3": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/warden/roar_3",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_warden_roar_5": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/warden/roar_5",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_witch_celebrate": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/witch/celebrate",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_wolf_big_bark1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/wolf/big/bark1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_wolf_big_growl1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/wolf/big/growl1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_zoglin_angry3": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/zoglin/angry3",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
+    },
+    "monde0.jeu_zoglin_death1": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/mob/zoglin/death1",
+          "volume": 1,
+          "is3D": false
+        }
+      ]
     }
   }
 }

@@ -240,6 +240,7 @@ world.afterEvents.playerSpawn.subscribe(({ player: p, initialSpawn }) => essaie(
 world.afterEvents.playerLeave.subscribe(({ playerId }) => {
   prochain.delete(playerId);
   dormait.delete(playerId);
+  fx.oublie(playerId);
   musique.oublie(playerId);
   sante.oublie(playerId);
   lampe.oublie(playerId);

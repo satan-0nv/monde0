@@ -6,7 +6,7 @@
 
 A slow-burn horror add-on for Minecraft Bedrock, for solo and multiplayer. It starts with a noise under the ground. A few hours later, something is answering you in the chat.
 
-> 🧪 **Beta:** version 1.7.0 was only checked in a simulator so far, not yet in a full real game. Expect bugs, and please report them in the [Issues](https://github.com/satan-0nv/monde0/issues).
+> 🧪 **Beta:** version 1.7.1 was only checked in a simulator so far, not yet in a full real game. Expect bugs, and please report them in the [Issues](https://github.com/satan-0nv/monde0/issues).
 
 > ⚠️ **Warning:** flashing lights, sudden images, screams, loud sounds, total darkness. **Not suitable for people with photosensitive epilepsy.** Not recommended for children.
 > The add-on also shows fake errors, fake disconnections and fake chat messages. Everything stays inside the game: it does not read your files or touch your account.
@@ -65,6 +65,6 @@ The recipes from the wardrobe down are also in **Elias' Archive**, in game.
 
 ## Credits
 
-Inspired by the *The Broken Script* style of horror and by internet legends (Herobrine, Null, Entity 303, Smile Dog, the Rake). Code, models, textures and sounds were made for this add-on, with the help of AI.
+Inspired by the *The Broken Script* style of horror and by internet legends (Herobrine, Null, Entity 303, Smile Dog, the Rake). Code, models, textures and sounds were made for this add-on, with the help of AI. The jumpscare screams also play sounds that are already in Minecraft; none of those files are included.
 
 **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**

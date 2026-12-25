@@ -1,3 +1,0 @@
-Mets ici l'image du skin de chaque joueur, au format 64x64.
-Le nom du fichier doit être le pseudo exact : par exemple  MonPseudo.png
-Puis demande une nouvelle version du mod : la Copie prendra ce skin.

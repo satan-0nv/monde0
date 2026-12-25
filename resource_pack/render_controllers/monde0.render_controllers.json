@@ -11,29 +11,6 @@
       "textures": [
         "Texture.default"
       ]
-    },
-    "controller.render.monde0_copie": {
-      "arrays": {
-        "geometries": {
-          "Array.corps": [
-            "Geometry.default"
-          ]
-        },
-        "textures": {
-          "Array.peaux": [
-            "Texture.default"
-          ]
-        }
-      },
-      "geometry": "Array.corps[query.property('monde0:skin')]",
-      "materials": [
-        {
-          "*": "Material.default"
-        }
-      ],
-      "textures": [
-        "Array.peaux[query.property('monde0:skin')]"
-      ]
     }
   }
 }

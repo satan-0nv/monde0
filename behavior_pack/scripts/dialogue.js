@@ -237,7 +237,7 @@ export function crise(p, mot) {
   a(8.5, () => lance("barre_melangee", p, true));
   a(12.4, () => { fx.fondu(p, 1.6, { entree: 0.05, sortie: 0.2 }); fx.son(p, "silence_coupe"); });
   a(14.2, () => {
-    if (fx.sursauts(p)) fx.sursaut(p, "null", { cri: "hurlement" });
+    if (fx.sursauts(p)) fx.sursaut(p, "null");
     sante.change(p, -25);
   });
   a(15.6, () => fx.titre(p, `§4${p.name}`, { sous: T("§8entrée en cours de suppression…"), tenir: 50, sortie: 10 }));

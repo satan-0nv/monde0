@@ -5,7 +5,7 @@ import * as lampe from "./lampe.js";
 import * as sante from "./sante.js";
 import { dissipe, figure, imagine } from "./hallucinations.js";
 import { dansPoursuite } from "./monstres.js";
-import { amis, apres, bloc, chance, choix, DIM_ZERO, directionH, dist, endroit, fois, hasard, joueurs, libre, lumiere, moins, norme, plus, sol, vivant, voit } from "./util.js";
+import { amis, apres, bloc, chance, choix, DIM_ZERO, directionH, dist, endroit, entier, fois, hasard, joueurs, libre, lumiere, moins, norme, plus, sol, vivant, voit } from "./util.js";
 import { T } from "./langue.js";
 
 /** @type {Map<string, any>} joueur -> prochain sursaut */
@@ -22,14 +22,15 @@ function suivi(p) {
   return s;
 }
 
-const CRIS = ["sursaut", "sursaut", "hurlement", "hurlement", "strident", "strident", "cri_aigu"];
 /** Le sursaut lui-même. À plusieurs, une seule personne le voit : les autres entendent crier. */
 function saisit(p, visage) {
   if (!vivant(p)) return;
-  fx.sursaut(p, visage, { cri: choix(CRIS) });
+  // le noir dure plus ou moins longtemps : impossible de compter
+  // et une fois sur trois, le jeu revient : on souffle, et c'est là qu'elle saute
+  const delai = fx.sursaut(p, visage, { noir: entier(16, 38), repit: chance(0.33) ? entier(28, 74) : 0 });
   sante.change(p, -3);
   for (const a of amis(p)) {
-    if (a.dimension.id === p.dimension.id && dist(a.location, p.location) < 60 && chance(0.6)) fx.son(a, "cri_loin", { ou: p.location });
+    if (a.dimension.id === p.dimension.id && dist(a.location, p.location) < 60 && chance(0.6)) apres(delai + 1, "cri_loin", () => a.isValid && p.isValid && fx.son(a, "cri_loin", { ou: p.location }));
   }
 }
 

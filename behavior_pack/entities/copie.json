@@ -20,15 +20,6 @@
           "type": "bool",
           "default": false,
           "client_sync": true
-        },
-        "monde0:skin": {
-          "type": "int",
-          "range": [
-            0,
-            15
-          ],
-          "default": 0,
-          "client_sync": true
         }
       }
     },

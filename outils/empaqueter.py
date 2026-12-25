@@ -52,7 +52,8 @@ for i, e in server.items():
                 need(g in e["component_groups"], f"{i}: groupe {g}")
 for k, s in sounds.items():
     for f in s["sounds"]:
-        need((RP / (f["name"] + ".ogg")).exists(), f"son {k}")
+        # sounds/mob/… : fichiers du jeu lui-meme, jamais copies dans le pack
+        need(f["name"].startswith("sounds/mob/") or (RP / (f["name"] + ".ogg")).exists(), f"son {k}")
 for i, e in J["resource_pack/sounds.json"]["entity_sounds"]["entities"].items():
     need(i in server and set(e["events"].values()) <= sounds.keys(), f"sounds.json {i}")
 for t in [*terrain.values(), *icons.values()]:
@@ -82,7 +83,7 @@ for name in set(re.findall(r'(?:son|sonMonde)\([\w.]+(?:\.dimension)?, "([a-z_0-
 blocks = {v["minecraft:block"]["description"]["identifier"].split(":")[1] for v in under("behavior_pack/blocks/")}
 items = {v["minecraft:item"]["description"]["identifier"].split(":")[1] for v in under("behavior_pack/items/")}
 for name in set(re.findall(r"\$\{NS\}:(\w+)`", joined)):
-    need(name in blocks | items | {i.split(":")[1] for i in server} | {"chasse", "fige", "erre", "fuite", "actif", "touche", "fantome", "skin", "accroupi", "imite", "occupe", "null", "pont", "pont_la", "chat", "muet", "monde_zero", "couloirs", "bureau", "maison"} or name.startswith("type_"), f"identifiant inconnu : {name}")
+    need(name in blocks | items | {i.split(":")[1] for i in server} | {"chasse", "fige", "erre", "fuite", "actif", "touche", "fantome", "accroupi", "imite", "occupe", "null", "pont", "pont_la", "chat", "muet", "monde_zero", "couloirs", "bureau", "maison"} or name.startswith("type_"), f"identifiant inconnu : {name}")
 
 if bad:
     sys.exit("\n".join(bad))

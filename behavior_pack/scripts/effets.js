@@ -1,7 +1,8 @@
 import { CameraShakeType, HudElement, HudVisibility, system } from "@minecraft/server";
 import { etat } from "./etat.js";
-import { apres, essaie, fois, directionH, hasard, NS, plus } from "./util.js";
+import { apres, entier, essaie, fois, directionH, hasard, NS, plus } from "./util.js";
 import { T } from "./langue.js";
+import { HURLEMENTS } from "./hurlements.js";
 
 export const IMAGES = Object.fromEntries(
   ["null", "herobrine", "homme_blanc", "copie", "sourire", "erreur_404", "ecouteur", "enfant", "dormeur", "rampant", "vache_creuse", "entite_303", "geant", "statique", "rake", "entite_422", "smile_dog"]
@@ -69,16 +70,64 @@ export function titre(p, texte, { sous = undefined, entree = 0, tenir = 30, sort
 
 export const image = (p, nom, ticks = 10) => titre(p, IMAGES[nom] ?? IMAGES.statique, { tenir: ticks, sortie: 4 });
 
-/** Le sursaut complet : coupure du son, image, cri, secousse. Respecte les options d'accessibilité. */
-export function sursaut(p, nom, { cri = "sursaut" } = {}) {
+/** Planche U+ED00 : 8 images par visage, de tout petit au fond du noir jusqu'à remplir l'écran. */
+const VISAGES = ["null", "herobrine", "homme_blanc", "copie", "sourire", "erreur_404", "ecouteur", "enfant", "dormeur", "rampant", "vache_creuse", "entite_303", "geant", "statique", "rake", "entite_422", "smile_dog", "glas"];
+/** [tick, image] : il part de loin, accélère, puis reste collé à toi en tremblant. */
+const COURSE = [[0, 0], [2, 1], [4, 2], [5, 3], [6, 4], [7, 5], [9, 6], [11, 5], [13, 7], [15, 6], [17, 7]];
+/** @type {Map<string, number>} joueur -> dernier screamer */
+const derniers = new Map();
+export const oublie = (id) => derniers.delete(id);
+
+/**
+ * Le screamer : l'écran devient noir, une inspiration, puis la tête te court dessus avec un énorme bruit.
+ * `noir` = durée du noir en ticks. En plein combat, un deuxième trop proche se passe de noir : on doit pouvoir se battre.
+ * `repit` = ticks de faux répit : le noir s'en va, le jeu revient, et c'est là qu'elle attaque. Renvoie le délai avant le cri.
+ * Il n'y a qu'un seul passage du noir à l'image, jamais de clignotement. Respecte les options d'accessibilité.
+ */
+export function sursaut(p, nom, { noir = entier(7, 12), repit = 0 } = {}) {
   if (!sursauts(p)) {
     son(p, "coup_sourd", { volume: 0.8 });
-    return;
+    return 0;
   }
-  son(p, cri);
-  secousse(p, 0.5, 0.7);
-  if (flashs(p)) fondu(p, 0.12, { entree: 0, sortie: 0.35 });
-  image(p, nom, 14);
+  const passe = system.currentTick - (derniers.get(p.id) ?? -1e9);
+  if (passe < 40) return 0;
+  const attente = flashs(p) && passe > 200 ? noir : 0;
+  const delai = attente && repit ? attente + repit : attente;
+  derniers.set(p.id, system.currentTick + delai);
+  const aveugle = (t) => essaie("noir", () => p.addEffect("blindness", t, { showParticles: false }));
+  if (attente) {
+    fondu(p, attente / 20, { entree: 0, sortie: repit ? 0.7 : 0.05 });
+    // sans répit, le monde reste noir derrière la tête, même quand le fondu s'arrête
+    if (!repit) aveugle(attente + 30);
+    cacheInterface(p, (attente + (repit ? 0 : 24)) / 20);
+    if (attente > 14) son(p, "souffle_noir");
+  }
+  const tete = VISAGES.includes(nom) ? nom : "null";
+  const visage = 0xed00 + 8 * VISAGES.indexOf(tete);
+  apres(delai + 1, "screamer", () => {
+    if (!p.isValid) return;
+    if (delai > attente) {
+      aveugle(30);
+      cacheInterface(p, 1.2);
+    }
+// le choc, puis la voix : de vrais sons du jeu ralentis et empilés, différents pour chacun
+    son(p, `fracas_${tete}`);
+    const ecart = hasard(0.96, 1.04);
+    for (const [id, pitch, n, t] of HURLEMENTS[tete]) {
+      const crie = () => {
+        for (let k = 0; k < n; k++) if (p.isValid) son(p, id, { pitch: pitch * ecart * (1 - 0.05 * k) });
+      };
+      if (t) apres(t, "hurlement", crie);
+      else crie();
+    }
+    secousse(p, 0.9, 1);
+    for (const [t, i] of COURSE) {
+      const montre = () => p.isValid && titre(p, String.fromCharCode(visage + i), { tenir: 8, sortie: t === 17 ? 5 : 0 });
+      if (t) apres(t, "screamer", montre);
+      else montre();
+    }
+  });
+  return delai;
 }
 
 export function cacheInterface(p, secondes) {

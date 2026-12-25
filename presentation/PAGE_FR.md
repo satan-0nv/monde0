@@ -6,7 +6,7 @@
 
 Un mod d'horreur progressif pour Minecraft Bedrock, en solo ou à plusieurs. Ça commence par un bruit sous le sol. Quelques heures plus tard, quelque chose te répond dans le chat.
 
-> 🧪 **Bêta :** la version 1.7.0 n'a été vérifiée qu'en simulation, pas encore dans une vraie partie complète. Attends-toi à des bugs, et signale-les dans les [Issues](https://github.com/satan-0nv/monde0/issues).
+> 🧪 **Bêta :** la version 1.7.1 n'a été vérifiée qu'en simulation, pas encore dans une vraie partie complète. Attends-toi à des bugs, et signale-les dans les [Issues](https://github.com/satan-0nv/monde0/issues).
 
 > ⚠️ **Avertissement :** flashs, images soudaines, cris, sons forts, noir complet. **Déconseillé aux personnes épileptiques photosensibles.** Déconseillé aux enfants.
 > Le mod affiche aussi de fausses erreurs, de fausses déconnexions et de faux messages. Tout reste dans le jeu : il ne lit pas tes fichiers et ne touche pas à ton compte.
@@ -65,6 +65,6 @@ Les recettes à partir de l'armoire sont aussi dans l'**Archive d'Elias**, en je
 
 ## Crédits
 
-Inspiré de l'horreur façon *The Broken Script* et des légendes d'internet (Herobrine, Null, Entity 303, Smile Dog, le Rake). Code, modèles, textures et sons ont été faits pour ce mod, avec l'aide d'une IA.
+Inspiré de l'horreur façon *The Broken Script* et des légendes d'internet (Herobrine, Null, Entity 303, Smile Dog, le Rake). Code, modèles, textures et sons ont été faits pour ce mod, avec l'aide d'une IA. Les cris des screamers jouent aussi des sons déjà présents dans Minecraft ; aucun de ces fichiers n'est inclus.
 
 **CE N'EST PAS UN PRODUIT MINECRAFT OFFICIEL. NON APPROUVÉ PAR MOJANG OU MICROSOFT, NI ASSOCIÉ À EUX.**

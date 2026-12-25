@@ -2,7 +2,7 @@
 import json, math, random, shutil, sys
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 BP, RP = ROOT / "behavior_pack", ROOT / "resource_pack"
@@ -571,55 +571,18 @@ ACCROUPI = {"root": {"position": [0, -2, 0]}, "body": {"rotation": [28, 0, 0]}, 
 COUP = {"animation_length": .3, "bones": {"rightArm": {"rotation": {"0.0": [0, 0, 0], "0.1": [-75, -18, 0], "0.2": [-40, -10, 0], "0.3": [0, 0, 0]}}}}
 
 
-# ---------------------------------------------------------------- skins des joueurs
-SKIN_DIR = Path(__file__).resolve().parent.parent / "skins"
+# ---------------------------------------------------------------- la Copie bouge et s'equipe comme un joueur
 VANILLE = {"arm_r": "rightArm", "arm_l": "leftArm", "leg_r": "rightLeg", "leg_l": "leftLeg"}
 
 
-def build_skins():
-    """skins/<pseudo>.png (64x64) : la Copie prend ce skin quand elle copie ce joueur."""
-    def geo(slim):
-        a = 3 if slim else 4
-        c = lambda o, s, uv, i=0: {"origin": o, "size": s, "uv": uv, **({"inflate": i} if i else {})}
-        def os(n, piv, par, *cubes):
-            return {"name": n, "pivot": piv, **({"parent": par} if par else {}), **({"cubes": list(cubes)} if cubes else {})}
-        return {"description": {"identifier": f"geometry.{NS}.joueur" + ("_fin" if slim else ""), "texture_width": 64, "texture_height": 64,
-                                "visible_bounds_width": 4, "visible_bounds_height": 5, "visible_bounds_offset": [0, 1, 0]},
-                "bones": [os("root", [0, 0, 0], None),
-                          os("body", [0, 24, 0], "root", c([-4, 12, -2], [8, 12, 4], [16, 16]), c([-4, 12, -2], [8, 12, 4], [16, 32], .25)),
-                          os("head", [0, 24, 0], "body", c([-4, 24, -4], [8, 8, 8], [0, 0]), c([-4, 24, -4], [8, 8, 8], [32, 0], .5)),
-                          os("rightArm", [-5, 22, 0], "body", c([-4 - a, 12, -2], [a, 12, 4], [40, 16]), c([-4 - a, 12, -2], [a, 12, 4], [40, 32], .25)),
-                          os("rightItem", [-6, 15, 1], "rightArm"),
-                          os("leftArm", [5, 22, 0], "body", c([4, 12, -2], [a, 12, 4], [32, 48]), c([4, 12, -2], [a, 12, 4], [48, 48], .25)),
-                          os("rightLeg", [-2, 12, 0], "root", c([-4, 0, -2], [4, 12, 4], [0, 16]), c([-4, 0, -2], [4, 12, 4], [0, 32], .25)),
-                          os("leftLeg", [2, 12, 0], "root", c([0, 0, -2], [4, 12, 4], [16, 48]), c([0, 0, -2], [4, 12, 4], [0, 48], .25))]}
-    noms, tex, geos = {}, {}, {}
-    for i, f in enumerate(sorted(SKIN_DIR.glob("*.png"))[:15], 1):
-        im = Image.open(f).convert("RGBA")
-        if im.size != (64, 64):
-            raise SystemExit(f"skins/{f.name} : il faut une image 64x64, pas {im.size}")
-        im.save(RP / f"textures/entity/{NS}/joueur_{i}.png")
-        noms[f.stem.lower()] = i
-        tex[f"joueur_{i}"] = f"textures/entity/{NS}/joueur_{i}"
-        geos[f"joueur_{i}"] = f"geometry.{NS}.joueur" + ("_fin" if im.getpixel((54, 24))[3] == 0 else "")
-    if noms:
-        dump(RP / f"models/entity/{NS}/joueur.geo.json", {"format_version": "1.12.0", "minecraft:geometry": [geo(False), geo(True)]})
-    (BP / "scripts/skins_joueurs.js").write_text("// Fabriqué par outils/generer_visuels.py depuis le dossier « skins ».\n/** @type {Record<string, number>} pseudo en minuscules -> numéro du skin */\n"
-                                                 f"export const SKINS = {json.dumps(noms, ensure_ascii=False)};\n", encoding="utf-8")
+def build_copie():
     f = RP / f"entity/{NS}/copie.entity.json"
     d = json.loads(f.read_text(encoding="utf-8"))
     c = d["minecraft:client_entity"]["description"]
-    c["textures"].update(tex); c["geometry"].update(geos)
     c["enable_attachables"] = True
     c["animations"].update({k: f"animation.{NS}.{k}_joueur" for k in ("marche", "bras_tendus", "accroupi")})
     c["scripts"]["animate"].append({"accroupi": f"query.property('{NS}:accroupi')"})
-    c["render_controllers"] = [{f"controller.render.{NS}_copie": f"!query.property('{NS}:fantome')"}]
     dump(f, d)
-    n = f"query.property('{NS}:skin')"
-    return {f"controller.render.{NS}_copie": {
-        "arrays": {"geometries": {"Array.corps": ["Geometry.default", *(f"Geometry.{k}" for k in geos)]},
-                   "textures": {"Array.peaux": ["Texture.default", *(f"Texture.{k}" for k in tex)]}},
-        "geometry": f"Array.corps[{n}]", "materials": [{"*": "Material.default"}], "textures": [f"Array.peaux[{n}]"]}}
 
 
 def build_entity(name):
@@ -703,7 +666,6 @@ def build_entity(name):
     }
     props = {f"{NS}:{k}": {"type": "bool", "default": False, "client_sync": True} for k in ("actif", "fantome", *(["accroupi"] if name == "copie" else []))}
     if name == "copie":
-        props[f"{NS}:skin"] = {"type": "int", "range": [0, 15], "default": 0, "client_sync": True}
         comps["minecraft:nameable"] = {"always_show": True, "allow_name_tag_renaming": False}
         # ce qu'elle porte est une copie : rien ne tombe a sa mort
         comps["minecraft:equipment"] = {"table": f"loot_tables/{NS}/vide.json", "slot_drop_chance": [
@@ -1055,17 +1017,108 @@ def build_fogs():
             "description": {"identifier": f"{NS}:{n}"}, "distance": {"air": layer, "weather": layer, "water": {**layer, "fog_end": min(b, 20)}}}})
 
 
+def visage(atlas, name):
+    """La face avant de la tete, decoupee dans la texture."""
+    hb = next(b for b in MODELS[name]["bones"] if b["name"] == "head")
+    c = max(hb["cubes"], key=lambda c: (c["s"][0] * c["s"][1] if c["s"][2] != 1 and c["s"][2] != 2 else 0))
+    (u, v), (w, h, d) = c["uv"], c["s"]
+    return Image.fromarray(atlas[(v + d) * S:(v + d + h) * S, (u + d) * S:(u + d + w) * S])
+
+
+# hauteur ou la machoire se decroche ; None : la bouche est deja grande ouverte, ou il n'y en a pas
+SCREAMERS = {"null": .72, "herobrine": .78, "homme_blanc": .74, "copie": .86, "sourire": None, "erreur_404": None, "ecouteur": None, "enfant": .82, "dormeur": .72, "rampant": .66,
+             "vache_creuse": .86, "entite_303": .72, "geant": None, "statique": None, "rake": .74, "entite_422": .84, "smile_dog": .74, "glas": None}
+ZOOMS = (.16, .3, .5, .78, 1.0, 1.2, 1.32, 1.24)
+
+
+def build_screamers(atlases, cells):
+    """Planche U+ED00.. : une ligne de 8 images par visage, du fond du noir jusqu'a remplir la case."""
+    C, r = 128, np.random.default_rng(1701)
+    sheet = Image.new("RGBA", (16 * C, 16 * C), (0, 0, 0, 0))
+    yy, xx = np.mgrid[-1:1:256j, -1:1:256j]
+    for i, (name, jaw) in enumerate(SCREAMERS.items()):
+        src = visage(atlases[name][0], name) if name == "glas" else cells[name].crop(cells[name].getbbox())
+        src = src.convert("RGBA")
+        k = 256 / max(src.size)
+        w, h = int(src.width * k), int(src.height * k)
+        im = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+        big = src.resize((w, h), Image.NEAREST)
+        if name == "glas":
+            # la cloche est sombre : on l'eclaire, et deux yeux s'ouvrent dans la felure
+            b = np.array(big).astype(float)
+            b[..., :3] = np.clip(b[..., :3] * 2.1, 0, 200)
+            big = Image.fromarray(b.astype(np.uint8))
+            g = ImageDraw.Draw(big)
+            g.ellipse((w * .08, h * .2, w * .92, h * .86), fill=(6, 2, 0, 255))
+            for ex in (.31, .69):
+                g.ellipse((w * (ex - .13), h * .33, w * (ex + .13), h * .54), fill=(255, 196, 70, 255))
+                g.ellipse((w * (ex - .03), h * .39, w * (ex + .03), h * .48), fill=(10, 0, 0, 255))
+            for j in range(8):
+                x0 = w * (.2 + j * .075)
+                g.polygon([(x0, h * .66), (x0 + w * .07, h * .66), (x0 + w * .035, h * r.uniform(.74, .82))], fill=(206, 190, 150, 255))
+        if jaw:
+            # la machoire tombe : bouche noire au milieu, dents en haut et en bas
+            cut, gap = int(h * jaw * .8), int(h * .3)
+            top = big.crop((0, 0, w, int(h * jaw))).resize((w, cut), Image.NEAREST)
+            low = big.crop((0, int(h * jaw), w, h)).resize((w, h - cut - gap), Image.NEAREST) if h - cut - gap > 4 else None
+            corps = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            corps.paste(top, (0, 0))
+            g = ImageDraw.Draw(corps)
+            m = int(w * .1)
+            if low:
+                corps.paste(low, (0, cut + gap))
+                g.rectangle((0, cut, m, cut + gap), fill=top.getpixel((3, cut - 4)))
+                g.rectangle((w - m, cut, w, cut + gap), fill=top.getpixel((w - 4, cut - 4)))
+            g.rectangle((m, cut, w - m, cut + gap), fill=(8, 0, 0, 255))
+            n = 9
+            pas = (w - 2 * m) / n
+            for j in range(n):
+                x0 = m + j * pas
+                for sens in (1, -1):
+                    base = cut if sens > 0 else cut + gap
+                    long = gap * r.uniform(.24, .46)
+                    ton = int(r.integers(176, 226))
+                    g.polygon([(x0 + 1, base), (x0 + pas - 1, base), (x0 + pas / 2 + r.uniform(-3, 3), base + sens * long)], fill=(ton, ton - 14, ton - 48, 255))
+                    g.line([(x0, base), (x0 + r.uniform(-4, 4), base + sens * long * .8)], fill=(92, 4, 6, 255), width=3)
+            big = corps
+        im.paste(big, ((256 - w) // 2, (256 - h) // 2))
+        a = np.array(im).astype(float)
+        lum = a[..., :3].max(-1) * (a[..., 3] > 0)
+        # ombres ecrasees, bords noyes dans le noir, ce qui brille deborde
+        a[..., :3] = 255 * (a[..., :3] / 255) ** 1.45 * 1.12
+        a[..., 1:3] *= .86
+        bord = np.clip(1.25 - (xx ** 2 + yy ** 2) * .85, 0, 1)
+        a[..., :3] *= bord[..., None]
+        halo = np.array(Image.fromarray(np.where(lum > 214, 255, 0).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7))).astype(float)
+        a[..., :3] += halo[..., None] * .4 * (a[..., 3:] > 0)
+        a[..., :3] += r.normal(0, 15, (256, 256, 1))
+        a = np.clip(a, 0, 255).astype(np.uint8)
+        for f, z in enumerate(ZOOMS):
+            t = a.copy()
+            # l'image se dechire de plus en plus a mesure qu'elle arrive
+            for _ in range(min(f * 2, 7)):
+                y = int(r.integers(0, 244))
+                n = int(r.integers(3, 14))
+                t[y:y + n] = np.roll(t[y:y + n], int(r.integers(-6, 7)) * (f + 1), 1)
+            fr = Image.fromarray(t)
+            if f:
+                fr = fr.rotate(float(r.uniform(-7, 7)) if f < 5 else (-6, 7, 3)[f - 5], Image.BICUBIC)
+            n = max(4, int(C * z))
+            fr = fr.resize((n, n), Image.LANCZOS)
+            case = Image.new("RGBA", (C, C), (0, 0, 0, 0))
+            case.paste(fr, ((C - n) // 2, (C - n) // 2 + (int(r.integers(-6, 7)) if z > 1.2 else 0)))
+            c = i * 8 + f
+            sheet.paste(case, ((c % 16) * C, (c // 16) * C))
+    sheet.save(RP / "font/glyph_ED.png")
+
+
 def build_glyphs(atlases):
     """Planche de caracteres U+EB00.. : grandes images affichables dans un titre."""
     C = 128
     sheet = Image.new("RGBA", (16 * C, 16 * C), (0, 0, 0, 0))
 
     def head(name):
-        atlas = atlases[name][0]
-        hb = next(b for b in MODELS[name]["bones"] if b["name"] == "head")
-        c = max(hb["cubes"], key=lambda c: (c["s"][0] * c["s"][1] if c["s"][2] != 1 and c["s"][2] != 2 else 0))
-        (u, v), (w, h, d) = c["uv"], c["s"]
-        crop = Image.fromarray(atlas[(v + d) * S:(v + d + h) * S, (u + d) * S:(u + d + w) * S])
+        crop = visage(atlases[name][0], name)
         k = (C - 8) / max(crop.size)
         crop = crop.resize((int(crop.width * k), int(crop.height * k)), Image.NEAREST)
         a = np.array(crop).astype(int)
@@ -1083,6 +1136,8 @@ def build_glyphs(atlases):
         sheet.paste(im, ((i % 16) * C, (i // 16) * C))
     (RP / "font").mkdir(exist_ok=True)
     sheet.save(RP / "font/glyph_EB.png")
+    noms = ("null", "herobrine", "homme_blanc", "copie", "sourire", "erreur_404", "ecouteur", "enfant", "dormeur", "rampant", "vache_creuse", "entite_303", "geant", "statique", "rake", "entite_422", "smile_dog")
+    build_screamers(atlases, dict(zip(noms, cells)))
 
     # planche U+EC00 : petites icones de la jauge, dessinees en 4x puis reduites
     small = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
@@ -1142,7 +1197,8 @@ def main():
     dump(RP / f"animations/{NS}.animation.json", {"format_version": "1.8.0", "animations": {
         f"animation.{NS}.{k}": {"loop": True, "bones": v} for k, v in {**ANIMS, **{f"{k}_joueur": {VANILLE[o]: m for o, m in ANIMS[k].items()} for k in ("marche", "bras_tendus")}, "accroupi_joueur": ACCROUPI}.items()} | {f"animation.{NS}.coup_joueur": COUP}})
     dump(RP / f"render_controllers/{NS}.render_controllers.json", {"format_version": "1.8.0", "render_controllers": {
-        f"controller.render.{NS}": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"]}, **build_skins()}})
+        f"controller.render.{NS}": {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"]}}})
+    build_copie()
     dump(RP / "sounds.json", {"entity_sounds": {"entities": {f"{NS}:{n}": {"volume": 1.0, "pitch": [.85, 1.05],
          "events": {"ambient": f"{NS}.{a[3]['ambient']}", "hurt": f"{NS}.{a[3]['hurt']}", "death": f"{NS}.{a[3]['death']}"}} for n, a in atlases.items()}}})
     build_blocks(); build_places(); build_armoire(); build_items(); build_fogs(); build_glyphs(atlases); pack_icon(atlases)

@@ -2,6 +2,6 @@
 sauvegarde_*/
 *.mcaddon
 *.mcworld
-# skins personnels des joueurs
-skins/*.png
 __pycache__/
+# videos de travail (contiennent des sons du jeu : ne pas publier)
+apercu/

@@ -1,6 +1,5 @@
 import { EquipmentSlot } from "@minecraft/server";
-import { SKINS } from "./skins_joueurs.js";
-import { essaie, NS } from "./util.js";
+import { essaie } from "./util.js";
 
 /** @type {[EquipmentSlot, string][]} */
 const PIECES = [
@@ -10,12 +9,8 @@ const PIECES = [
 ];
 const met = (e, slot, id) => essaie("habille", () => e.runCommand(`replaceitem entity @s ${slot} 0 ${id}`));
 
-/**
- * Donne à la Copie l'apparence d'un joueur : son skin s'il est dans le dossier « skins »,
- * et ce qu'il porte à cet instant. L'équipement se voit chez tout le monde : pas pour une vision à plusieurs.
- */
+/** La Copie porte ce que le joueur porte à cet instant. Ça se voit chez tout le monde : pas pour une vision à plusieurs. */
 export function habille(e, modele, equipement = true) {
-  e.setProperty(`${NS}:skin`, SKINS[modele.name.toLowerCase()] ?? 0);
   const porte = equipement && modele.getComponent("minecraft:equippable");
   if (!porte) return;
   for (const [ou, slot] of PIECES) {

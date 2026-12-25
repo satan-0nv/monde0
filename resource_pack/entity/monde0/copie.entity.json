@@ -34,7 +34,7 @@
       },
       "render_controllers": [
         {
-          "controller.render.monde0_copie": "!query.property('monde0:fantome')"
+          "controller.render.monde0": "!query.property('monde0:fantome')"
         }
       ],
       "spawn_egg": {

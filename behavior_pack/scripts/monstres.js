@@ -236,7 +236,7 @@ const CERVEAUX = {
         if (!l) return;
         const r = invoque("herobrine", p, l);
         r.eclair = true;
-        fx.sursaut(p, "herobrine", { cri: "impact" });
+        fx.sursaut(p, "herobrine");
         apres(12, "fin", () => efface(r));
       });
     }
@@ -299,7 +299,7 @@ const CERVEAUX = {
         c.e.nameTag = "§k" + c.nom;
         videMain(c.e);
         c.e.setProperty(`${NS}:accroupi`, false);
-        fx.sursaut(p, "copie", { cri: "cri_aigu" });
+        fx.sursaut(p, "copie");
         actif(c);
       }
     }
@@ -323,7 +323,7 @@ const CERVEAUX = {
     }
     if (d < 7 && (p.isSprinting || c.coups > 0)) {
       actif(c);
-      fx.sursaut(p, "enfant", { cri: "cri_aigu" });
+      fx.sursaut(p, "enfant");
     } else if (d < 3 && p.isSneaking) {
       c.minuteur += 2;
       if (c.minuteur > 30) {
@@ -333,7 +333,7 @@ const CERVEAUX = {
       }
     } else if (d < 3) {
       c.minuteur -= 1;
-      if (c.minuteur < -30) { actif(c); fx.sursaut(p, "enfant", { cri: "cri_aigu" }); }
+      if (c.minuteur < -30) { actif(c); fx.sursaut(p, "enfant"); }
     } else if (age > 85) efface(c);
   },
 
@@ -412,7 +412,7 @@ const CERVEAUX = {
     const loin = Math.max(0, 15 - age * (0.22 + etat.phase * 0.03));
     if (system.currentTick % 120 < 2) fx.son(p, "rire", { ou: c.e.location, pitch: hasard(0.75, 0.95), volume: 0.8 });
     if (loin <= 1.6) {
-      fx.sursaut(p, "sourire", { cri: "cri_aigu" });
+      fx.sursaut(p, "sourire");
       p.addEffect("minecraft:blindness", 70, { showParticles: false });
       blesse(c, p, 6);
       return efface(c);
@@ -480,7 +480,7 @@ const CERVEAUX = {
       p.sendMessage(T("§7<> §ffais passer le mot"));
     }
     if (d < 4 || c.coups > 0 || (p.isSprinting && d < 30 && age > 2)) {
-      fx.sursaut(p, "smile_dog", { cri: "cri_aigu" });
+      fx.sursaut(p, "smile_dog");
       actif(c);
     } else if (regarde(c, p, 0.8)) {
       c.minuteur += 2;
@@ -526,7 +526,7 @@ const CERVEAUX = {
     }
     if (faux) {
       blesse(faux, p, 3);
-      fx.sursaut(p, "entite_422", { cri: "erreur" });
+      fx.sursaut(p, "entite_422");
       efface(faux);
     }
     c.minuteur += 2;
