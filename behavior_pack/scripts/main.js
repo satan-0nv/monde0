@@ -94,6 +94,7 @@ system.beforeEvents.startup.subscribe((ev) => {
     else if (fx.doux(p)) p.sendMessage(T("§7Tu es en mode doux. Change-le dans l'Archive d'Elias, page Confort."));
     else if (!sursauts.force(p, id)) p.sendMessage(T("§7Pas possible ici."));
   });
+  commande("livre book", "MONDE 0 : get Elias' Archive again / redonne l'Archive d'Elias", [], donneArchive);
   commande("nettoyer clean", "MONDE 0 : remove monsters and restore blocks / retire les monstres et rend les blocs", [], (p) => {
     monstres.effaceTous();
     visions.dissipeTous();
@@ -125,7 +126,7 @@ function passePhase(n, force = false) {
     fx.son(p, n >= 3 ? "drone_3" : "drone_1", { volume: 0.8 });
     if (n >= 5) fx.secousse(p, 0.25, 2.5);
     if (annonce) apres(50, "annonce", () => p.isValid && p.sendMessage(T(annonce)));
-    if (n === 1 || !p.hasTag("m0_archive")) donneArchive(p);
+    if (!p.hasTag("m0_archive")) donneArchive(p);
     if (n === 7 && !etat.fin) apres(200, "disque", () => vivant(p) && donneDisque(p));
     prochain.set(p.id, system.currentTick + 20 * hasard(40, 90));
   }
@@ -136,29 +137,37 @@ function passePhase(n, force = false) {
   });
 }
 
+/** Directement dans l'inventaire ; à ses pieds seulement s'il est plein. */
+function donne(p, id, n = 1) {
+  const pile = new ItemStack(`${NS}:${id}`, n);
+  const inv = p.getComponent("minecraft:inventory")?.container;
+  const reste = inv ? inv.addItem(pile) : pile;
+  if (reste) p.dimension.spawnItem(reste, p.location);
+}
+
 function donneArchive(p) {
+  donne(p, "archive");
   p.addTag("m0_archive");
-  p.dimension.spawnItem(new ItemStack(`${NS}:archive`, 1), p.location);
   apres(80, "archive", () => p.isValid && p.sendMessage(T("§8§oCe livre était déjà dans tes affaires. Tu ne t'en souvenais pas.")));
 }
 
 function donneLampe(p) {
   p.addTag("m0_lampe");
-  p.dimension.spawnItem(new ItemStack(`${NS}:lampe`, 1), p.location);
-  p.dimension.spawnItem(new ItemStack(`${NS}:pile`, 2), p.location);
+  donne(p, "lampe");
+  donne(p, "pile", 2);
   fx.son(p, "lampe_clic");
-  p.sendMessage(T("§8§oUne lampe roule à tes pieds. Il y a une étiquette : « si elle grésille, ne te retourne pas. E. »"));
+  p.sendMessage(T("§8§oIl y a une lampe dans tes affaires. Il y a une étiquette : « si elle grésille, ne te retourne pas. E. »"));
 }
 
 function donneArmoire(p) {
   p.addTag("m0_armoire");
-  p.dimension.spawnItem(new ItemStack(`${NS}:armoire`, 1), p.location);
+  donne(p, "armoire");
   p.sendMessage(T("§8§oUne vieille armoire, pliée comme du papier. « Pose-la. Quand il court, entre. Quand il s'arrête devant, ne respire plus. E. »"));
 }
 
 function donneDisque(p) {
   p.addTag("m0_disque");
-  p.dimension.spawnItem(new ItemStack(`${NS}:disque_zero`, 1), p.location);
+  donne(p, "disque_zero");
   p.sendMessage(T("§4null §8» §7ouvre-le"));
   fx.son(p, "voix_inverse");
 }
@@ -230,8 +239,9 @@ world.afterEvents.playerSpawn.subscribe(({ player: p, initialSpawn }) => essaie(
   dialogue.retour(p);
   p.onScreenDisplay.resetHudElementsVisibility();
   apres(40, "nettoyage", monstres.nettoie);
+  // dès l'arrivée : l'avertissement renvoie à la page Confort de ce livre
+  if (!p.hasTag("m0_archive")) apres(100, "archive", () => p.isValid && !p.hasTag("m0_archive") && donneArchive(p));
   if (!etat.actif || etat.phase < 1) return;
-  if (!p.hasTag("m0_archive")) donneArchive(p);
   // quelqu'un rejoint une partie déjà hantée
   for (const a of amis(p)) if (etat.phase >= 2) apres(120, "nouveau", () => a.isValid && a.sendMessage(T`§8<> ${p.name} n'était pas prévu.`));
   if (etat.phase >= 2 && chance(0.5)) apres(200, "retour", () => p.isValid && p.sendMessage(T`§8<§k${p.name}§r§8> te revoilà`));

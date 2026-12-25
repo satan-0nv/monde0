@@ -84,7 +84,7 @@ export const EN = {
   "§7Les sursauts sont coupés. Réactive-les dans §f/monde0:options§7.": "§7Jumpscares are turned off. Turn them back on in §f/monde0:options§7.",
   "§7Propre. Pour l'instant.": "§7Clean. For now.",
   "§8§oCe livre était déjà dans tes affaires. Tu ne t'en souvenais pas.": "§8§oThis book was already among your things. You just did not remember it.",
-  "§8§oUne lampe roule à tes pieds. Il y a une étiquette : « si elle grésille, ne te retourne pas. E. »": "§8§oA flashlight rolls to your feet. There is a label: \"if it crackles, do not turn around. E.\"",
+  "§8§oIl y a une lampe dans tes affaires. Il y a une étiquette : « si elle grésille, ne te retourne pas. E. »": "§8§oThere is a flashlight in your things. There is a label: \"if it crackles, do not turn around. E.\"",
   "§8§oUne vieille armoire, pliée comme du papier. « Pose-la. Quand il court, entre. Quand il s'arrête devant, ne respire plus. E. »": "§8§oAn old wardrobe, folded like paper. \"Put it down. When it runs, get in. When it stops in front, do not breathe. E.\"",
   "§4null §8» §7ouvre-le": "§4null §8» §7open it",
   "§8<> {0} n'était pas prévu.": "§8<> {0} was not expected.",

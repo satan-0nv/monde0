@@ -344,6 +344,7 @@ export function lance(id, p, force = false) {
 }
 
 /** Choisit et joue un événement adapté. `calme` interdit les événements dangereux. */
+const BAVARDS = new Set(["message_vide", "ton_message", "ami_menteur", "ami_parti", "un_de_trop", "ami_faux", "null_question", "null_repete"]);
 export function tire(p, calme) {
   const attendus = calme ? [] : PRESENTATIONS.filter((id) => PAR_ID.get(id).phase <= etat.phase && !etat.presentes.includes(id));
   if (attendus.length && chance(attendus.length > 1 ? 0.9 : 0.6)) {
@@ -354,7 +355,9 @@ export function tire(p, calme) {
       return PAR_ID.get(id);
     }
   }
-  let reste = EVENEMENTS.filter((e) => e.phase <= etat.phase && !etat.recents.includes(e.id) && !(calme && e.force > 1));
+  // en pleine conversation avec null, rien d'autre n'écrit dans le chat : ça passerait pour une réponse à côté
+  const parle = dialogue.enConversation(p);
+  let reste = EVENEMENTS.filter((e) => !(parle && BAVARDS.has(e.id)) && e.phase <= etat.phase && !etat.recents.includes(e.id) && !(calme && e.force > 1));
   for (let essai = 0; essai < 10 && reste.length; essai++) {
     const poids = (e) => e.poids * (e.force === 3 && amis(p).length && isole(p) ? 1.6 : 1) * (e.phase === etat.phase ? 2 : 1) * (etat.phase - e.phase > 3 && e.force === 1 ? 0.6 : 1);
     let r = Math.random() * reste.reduce((s, e) => s + poids(e), 0);

@@ -751,9 +751,9 @@ const ARRIVEES = {
   null: (p) => endroit(p, { min: 16, max: 28, portee: 10, cache: true }),
 };
 
-export function fait(type, p) {
+export function fait(type, p, ou = undefined) {
   if (special(p) || estElu(p) || nombre() >= 4 + joueurs().length) return undefined;
-  const l = ARRIVEES[type](p);
+  const l = ou ?? ARRIVEES[type](p);
   if (!l) return undefined;
   const c = invoque(type, p, l);
   if (type === "entite_422") {

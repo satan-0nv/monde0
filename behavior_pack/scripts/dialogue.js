@@ -4,9 +4,10 @@ import * as fx from "./effets.js";
 import * as sante from "./sante.js";
 import { lance } from "./evenements.js";
 import { effaceTous, fait } from "./monstres.js";
-import { deux, T } from "./langue.js";
+import { deux, estAnglais, T } from "./langue.js";
 import { habitude } from "./observe.js";
-import { amis, apres, chance, choix, entier, essaie, joueurs, NS, special, vivant } from "./util.js";
+import { charabia, CONVERSATION, coordonnees, deplie, GENRES, motCle, PORTEE, QUESTION_MOT, SANS_MOT, TOUCHES, VERS_MOT } from "./sujets.js";
+import { amis, apres, chance, choix, dist, entier, essaie, joueurs, NS, sol, special, vivant } from "./util.js";
 
 // ---------------------------------------------------------------- Ce qu'il comprend
 
@@ -21,7 +22,7 @@ const GRAVE = deux(
   /\b(fils de pu?te?|fdp|ntm|nique\w*(?: (?:ta|tes|toi)(?: \w+)?)?|encule\w*|salope|salopard|conn?ard|conn?asse|batard|pute|va te faire(?: \w+)?|ta mere|ta gueule|tg|ferme (?:ta gueule|ta bouche)|pd|fuck\w*|bitch|asshole|motherfucker|sale chien|grosse? merde|sale merde|tu es une merde|t es une merde)\b/,
   /\b(shut (?:the (?:fuck|hell) )?up|son of a bitch|piece of shit|go to hell|kill yourself|(?:mother)?fuck\w*|bitch\w*|asshole|dickhead|cunt|bastard|whore|slut|stfu|kys)\b/);
 const LEGER = deux(
-  /\b(con|conne|debile|idiote?|abruti|cretin|imbecile|stupide|moche|laid|nulle|naze|bouffon|clown|minable|pathetique|ridicule|tocard|trou ?du ?c\w*|boulet|guignol|noob|loser|trash|stupid|dumb|ugly|tu pues|je te deteste|casse toi|degage|creve|la ferme|ferme la|(?:es|est|trop|si|vraiment|gros|sale|tellement) nul)\b/,
+  /\b(con|conne|debile|idiote?|abruti|cretin|imbecile|stupide|moche|laid|nulle|naze|bouffon|clown|minable|pathetique|ridicule|tocard|trou ?du ?c\w*|boulet|guignol|noob|loser|trash|stupid|dumb|ugly|tu pues|je te deteste|casse toi|degage|creve|^(?:null |nul )?la ferme$|ferme la$|(?:es|est|trop|si|vraiment|gros|sale|tellement) nul)\b/,
   /\b(stupid|idiots?|dumb\w*|moron|ugly|loser|trash|garbage|pathetic|useless|worthless|lame|noob|clown|coward|ridiculous|boring|annoying|weirdo|you suck|i hate you|get lost|crap|shit\w*)\b/);
 const PROVOCATION = deux(
   /(pas peur|viens (te battre|me chercher|la|ici)|t as peur|approche|montre toi|je vais te (tuer|battre|defoncer|buter|niquer|detruire|supprimer|fumer|terminer)|je t ai (battu|tue|supprime)|trop facile|1 ?v ?1|\bivi\b|fragile|\blache\b|tu fais rien|t es faible)/,
@@ -42,18 +43,42 @@ const MOI = deux(/\b(moi|prends moi|je)\b/, /\b(me|myself|take me|i)\b/);
 const LUI = deux(/\b(lui|elle|l autre)\b/, /\b(him|her|them|the other)\b/);
 const NIE = deux(/\b(pas|jamais|plus)( du tout| si| aussi| trop)?( une?)? ?$/, /\b(not|never|isn t|aren t|no)( that| so| really| even| at all)?( an?)? ?$/);
 
+const A_LUI = deux(/\b(null|tu|t|toi|te|ton|ta|tes)\b/, /\b(null|you|u|ur|your|you re)\b/);
+const AILLEURS = deux(/\b(je|j|on|il|elle|ils|elles|le|la|les|l|ce|cet|cette|ces|c|ca|mon|ma|mes|un|une|des|quel|quelle)\b/, /\b(i|we|he|she|it|they|the|this|that|these|my|our|a|an)\b/);
+const VISES_FR = "debile idiot abruti cretin imbecile stupide moche bouffon minable pathetique ridicule boulet guignol connard connasse encule salope batard".split(" ");
+const VISES_EN = "stupid idiot moron loser pathetic useless coward asshole bastard bitch".split(" ");
+/** De vrais mots à une lettre d'une insulte. */
+const INNOCENTS = new Set(["mouche", "mouches", "boule", "boules", "closer"]);
+/** « mochje » -> « moche » : une lettre en trop, oubliée (mots de 6 lettres et plus), changée (7 et plus) ou deux inversées. */
+function tape(m) {
+  const VISES = estAnglais() ? VISES_EN : VISES_FR;
+  if (m.length < 5 || INNOCENTS.has(m) || VISES.includes(m)) return m;
+  return VISES.find((v) => {
+    if (v[0] !== m[0] || v === m || Math.abs(v.length - m.length) > 1) return false;
+    let i = 0;
+    while (i < v.length && v[i] === m[i]) i++;
+    if (m.length > v.length) return m.slice(i + 1) === v.slice(i);
+    if (m.length < v.length) return v.length >= 6 && v.slice(i + 1) === m.slice(i);
+    if (v.slice(i + 2) === m.slice(i + 2) && v[i] === m[i + 1] && v[i + 1] === m[i]) return true;
+    return v.length >= 7 && v.slice(i + 1) === m.slice(i + 1);
+  }) ?? m;
+}
+
 /** @returns {{ grave: boolean, mot: string } | undefined} */
-export function insulte(n) {
+export function insulte(texte) {
+  const n = texte.split(" ").map(tape).join(" ");
   for (const [r, grave] of /** @type {[typeof GRAVE, boolean][]} */ ([[GRAVE, true], [LEGER, false]])) {
     const m = r.exec(n);
     // « t'es pas con » n'est pas une insulte
+    // « ce jeu est nul », « je suis con », « le zombie est moche » : ce n'est pas pour lui
+    if (m && !A_LUI.test(n) && AILLEURS.test(n.slice(0, m.index))) continue;
     if (m && (grave || !NIE.test(n.slice(0, m.index)))) return { grave, mot: m[0].replace(/^(es|est) /, "") };
   }
 }
 
 // ---------------------------------------------------------------- Ce qu'il retient
 
-/** @typedef {{ colere: number, calme: number, crise: number, parle: number, question: any, dernier: string, phrases: string[], occupe: number, redit: number }} Fil */
+/** @typedef {{ colere: number, calme: number, crise: number, parle: number, question: any, dernier: string, phrases: string[], occupe: number, redit: number, tour?: number, dit?: string, texte?: string, venu?: number, mots?: Record<string, string>, attend?: string }} Fil */
 /** @type {Map<string, Fil>} */
 const fils = new Map();
 const fil = (p) => {
@@ -100,15 +125,18 @@ const remplit = (t, p, plus = {}) => {
 /** Écrit après un temps d'hésitation, une ligne à la fois. `texte` : « ligne|ligne ». */
 function repond(p, textes, plus) {
   const f = fil(p);
+  const tour = (f.tour = (f.tour ?? 0) + 1);
   const dispo = textes.filter((t) => T(t) !== f.dernier && (amis(p).length || !t.includes("{a}")));
   const t = T(choix(dispo.length ? dispo : textes));
   f.dernier = t;
   f.parle = system.currentTick;
+  f.dit = remplit(t.split("|")[0], p, plus);
   let quand = entier(26, 50);
   for (const ligne of t.split("|")) {
     for (let k = 10; k < quand; k += 20) if (k > quand - 50) apres(k, "null écrit", () => p.isValid && fx.barre(p, T("§8null écrit…")));
     apres(quand, "null répond", () => {
-      if (!p.isValid) return;
+      // il a été coupé par autre chose : il ne finit pas sa phrase
+      if (!p.isValid || fil(p).tour !== tour) return;
       dis(remplit(ligne, p, plus));
       fx.son(p, "statique", { volume: 0.12, pitch: 0.6 });
     });
@@ -123,7 +151,7 @@ const SUJETS = /** @type {[{ test: (n: string) => boolean }, string[], ((p: any)
   [deux(/\b(ton nom|t appelle\w*|ton pseudo|ton prenom)\b/, /\b(your (real |true )?name)\b/), ["on me l'a pris.|si tu le trouves, ne l'écris pas trop vite.", "null.|ce n'est pas un nom. c'est ce qu'il en reste.", "il est dans les pages."]],
   [deux(/\b(t es ou|tu es ou|ou es tu|ou tu es|where are you|tu te caches)\b/, /\b(where are you|where r u|are you hiding|you hiding)\b/), ["{x} {y} {z}.|ah non. ça, c'est toi.", "derrière.", "à neuf blocs.|huit."], (p) => apres(70, "il est là", () => p.isValid && fx.pas(p, 5, 7))],
   [deux(/\b(tu (me )?vois|tu (me )?regardes|tu m observes|tu me suis|tu m espionnes)\b/, /\b(can you see me|do you see me|(are )?you (watching|following|stalking|spying)( on)?( me)?|stop (watching|following))\b/), ["tu tiens : {objet}.", "{v} cœurs.|je compte.", "{habitude}", "tu es en {x} {z}. tu te crois à l'abri."]],
-  [deux(/\b(tu veux quoi|que veux tu|qu est ce que tu veux|pourquoi)\b/, /\b(what do you want|what u want|why)\b/), ["ta place.", "sortir.|par toi.", "parce que tu as cliqué sur « créer un monde ».", "je veux que quelqu'un se souvienne."]],
+  [deux(/\b(tu veux quoi|que veux tu|qu est ce que tu veux|qu est ce que tu cherches)\b/, /\b(what do you want|what u want)\b/), ["ta place.", "sortir.|par toi.", "parce que tu as cliqué sur « créer un monde ».", "je veux que quelqu'un se souvienne."]],
   [deux(/\b(comment|ou|aide|help)\b.*\b(tuer|battre|tue|bat|gagner|finir|fin|sortir)\b|\bcomment te\b/, /\bhow\b.*\b(kill|beat|win|finish|end|escape|leave|stop)\b/), ["le disque.|viens. j'attends.", "quatre noyaux.|tu n'iras pas au bout.", "tu crois que je vais te le dire ?|…le disque."]],
   [deux(/\b(aide|aider|help|au secours)\b/, /\b(help|save me)\b/), ["personne d'autre que moi ne lit ça.", "j'ai demandé la même chose, il y a dix-sept ans.", "je t'aide.|regarde derrière toi."]],
   [deux(/\belias\b/, /\belias\b/), ["ne l'appelle pas.", "il a rendu son badge.|il n'est jamais sorti du bâtiment.", "ce nom seul ne suffit pas."]],
@@ -142,13 +170,11 @@ const SUJETS = /** @type {[{ test: (n: string) => boolean }, string[], ((p: any)
   [deux(/\b(t es (un )?(bot|robot|ia|programme|script|mod)|c est un (mod|bot))\b/, /\b(are you (a |an )?(bot|robot|ai|program|script|mod)|you re (a |an )?(bot|robot|ai|program|script|mod)|(this|it) is (just )?a mod)\b/), ["un mod.|oui. disons ça.", "tu te rassures comme tu peux.", "et toi, tu es quoi, quand la fenêtre est fermée ?"]],
   [deux(/\b(t es (vivant|mort|reel|vrai|humain)|tu existes)\b/, /\b(are you (alive|dead|real|human)|you re (not real|dead|fake)|do you exist)\b/), ["il y a une place pour moi dans la liste des joueurs.|elle est vide.", "assez pour lire.", "ni l'un ni l'autre. je suis resté connecté."]],
   [deux(/\b(quelle heure|quel jour)\b/, /\b(what time|what day)\b/), ["jour {j}.|pour moi c'est toujours le même.", "l'heure où tu aurais dû dormir."]],
-  [deux(/\b(jouer|joue|un jeu|pile|face)\b/, /\b(play|game|heads|tails|coin)\b/), ["d'accord."], (p) => apres(60, "jeu", () => interroge(p, "piece"))],
+  [deux(/\b(on joue|jouer avec (toi|moi)|(tu )?veux (tu )?jouer|joue avec moi|un jeu|pile|pile ou face)\b/, /\b(let s play|lets play|play (with|a game)|wanna play|want to play|heads|tails|coin)\b/), ["d'accord."], (p) => apres(60, "jeu", () => interroge(p, "piece"))],
   [deux(/\b(salut|bonjour|bonsoir|coucou|hello|hey|slt|bjr|yo|wesh|hi)\b/, /\b(hello|hey|hi|yo|good (morning|evening)|sup|greetings)\b/), ["bonjour, {n}.", "tu en as mis, du temps.", "encore toi.", "{n}.|je t'attendais plus tard."]],
   [deux(/\b(au revoir|bye|a plus|a demain|bonne nuit|je me casse|j y vais|je pars|je quitte)\b/, /\b(bye|goodbye|good night|gn|see (you|ya)|cya|i m leaving|i gotta go|gtg|brb)\b/), ["tu pars.|pas moi.", "laisse la lumière allumée.", "à tout à l'heure.|je garde ta place."]],
   [deux(/\b(mdr|lol|ptdr|haha\w*|xd|jpp)\b/, /\b(lol|lmao|haha\w*|rofl|xd|lmfao)\b/), ["qu'est-ce qui est drôle ?", "ris plus fort. l'autre n'a pas entendu.", "ha.|c'est comme ça qu'on fait ?"]],
 ]);
-const QUESTIONS = ["tu connais la réponse.", "demande à {a}.", "oui.", "non.", "pas ce soir.", "pose la question à voix haute.", "ça dépend. tu es seul ?"];
-const RESTE = ["« {t} »|je garde ça.", "…", "continue. je lis.", "tu tapes vite, quand tu as peur.", "ça, tu l'as effacé avant de l'envoyer, la première fois.", "{n}. arrête d'écrire et écoute.", "je n'ai pas compris.|redis-le en criant."];
 
 const INTERROGATIONS = {
   partir: ["tu veux que je parte ?", (p, n) => (NON.test(n) ? ["je savais que tu t'habituerais."] : OUI.test(n) ? ["non.|je voulais voir si tu mentirais."] : null)],
@@ -206,7 +232,7 @@ function represailles(p, fort) {
   });
 }
 
-const brouille = (t) => [...t].map((c) => (chance(0.16) ? `§k${c}§r§4` : c)).join("");
+const brouille = (t) => [...t].map((c) => (chance(0.16) ? `§k${c}§r§4§l` : c)).join("");
 
 /** Il pète un câble : une trentaine de secondes où plus rien n'est à toi, pas même ta voix. */
 export function crise(p, mot) {
@@ -270,32 +296,89 @@ function vexe(p, { grave, mot }) {
 
 // ---------------------------------------------------------------- L'écoute
 
-/** Est-ce qu'on lui parle ? Seul, toujours. À plusieurs, si on le nomme ou si la conversation est en cours. */
-function pourLui(p, n) {
+/** Est-ce qu'on lui parle ? Seul, toujours. À plusieurs, si on le nomme, si on lui répond, ou si la phrase qui suit la sienne s'adresse à quelqu'un. */
+function pourLui(p, n, question) {
   if (!amis(p).length) return true;
   const f = fil(p);
-  return /\b(null|nul|elias|herobrine)\b/.test(n) || (f.question && system.currentTick < f.question.fin) || system.currentTick - f.parle < 20 * 25;
+  if (/\b(null|nul|elias)\b/.test(n)) return true;
+  if (amis(p).some((a) => n.includes(normalise(a.name)))) return !!f.question && system.currentTick < f.question.fin;
+  if (f.question && system.currentTick < f.question.fin) return true;
+  return system.currentTick - f.parle < 20 * 18 && (A_LUI.test(n) || n.split(" ").length <= 3 || question);
+}
+export const enConversation = (p) => system.currentTick - fil(p).parle < 20 * 30;
+
+/** Le sujet qui colle le mieux : celui dont l'expression couvre le plus de la phrase. */
+function sujet(p, n) {
+  const en = estAnglais();
+  /** @type {{ long: number, donne: () => any } | undefined} */
+  let mieux;
+  const essaye = (m, donne) => { if (m && (!mieux || m[0].length > mieux.long)) mieux = { long: m[0].length, donne: () => donne(m) }; };
+  // « tu es », « es tu » et « t'es », c'est pareil
+  const formes = [...new Set([n, n.replace(/\b(tu es|es tu)\b/g, "t es"), n.replace(/\bt es\b/g, "tu es")])];
+  const lis = (r) => formes.map((x) => r.exec(x)).find(Boolean);
+  for (const [r, textes, action] of SUJETS) essaye(lis(/** @type {any} */ (r)), () => ({ textes, action }));
+  for (const [fr, eng, tf, te, acte] of CONVERSATION) {
+    essaye(lis(en ? eng : fr), (m) => ({ textes: typeof tf === "function" ? tf(p, m, fil(p)) : en ? te : tf, plus: { m: m[0] }, action: ACTES[acte ?? ""] }));
+  }
+  return /** @type {any} */ (mieux)?.donne();
+}
+const ENVOIS = { rake: "rake", "smile dog": "smile_dog", chien: "smile_dog", dog: "smile_dog", copie: "copie", copy: "copie", glas: "glas", clocher: "glas", knell: "glas", enfant: "enfant", child: "enfant", rampant: "rampant", crawler: "rampant", herobrine: "herobrine" };
+const ACTES = {
+  pas: (p) => apres(70, "écoute", () => p.isValid && fx.pas(p, 5, 7)),
+  vient: (p) => {
+    const f = fil(p);
+    const v = coordonnees(f.texte);
+    if (v && dist(v, p.location) > PORTEE) return;
+    if (!v) fx.pas(p, 6, 9);
+    // il se montre une fois toutes les deux minutes ; sinon, on n'entend que ses pas
+    if (system.currentTick - (f.venu ?? -9999) < 2400) return;
+    f.venu = system.currentTick;
+    apres(v ? 60 : 110, "il vient", () => {
+      if (!p.isValid || !vivant(p)) return;
+      const ou = v && sol(p.dimension, v.x, v.z, v.y, 6);
+      if (v && !ou) return;
+      if (ou) fx.son(p, "coup_sourd", { ou });
+      fait("erreur_404", p, ou || undefined);
+    });
+  },
+  envoie: (p, n) => {
+    const k = Object.keys(ENVOIS).find((x) => new RegExp(`\\b${x}\\b`).test(n));
+    apres(130, "envoi", () => p.isValid && vivant(p) && fait(k ? ENVOIS[k] : choix(["copie", "rake", "smile_dog"]), p));
+  },
+};
+
+/** Rien de connu : il répond au genre de question, puis au mot important. Jamais une phrase tirée au hasard. */
+function faute(p, t, n) {
+  const en = estAnglais();
+  const mot = motCle(t, normalise);
+  const demande = /\?\s*$/.test(t);
+  if (charabia(n)) return repond(p, TOUCHES());
+  const g = GENRES.find(([fr, eng], i) => (i < GENRES.length - 1 || demande) && (en ? eng : fr).exec(n));
+  if (g && (demande || n.split(" ").length <= 7)) return repond(p, /** @type {string[]} */ (en ? g[3] : g[2]));
+  if (mot) return repond(p, demande ? QUESTION_MOT() : VERS_MOT(), { mot: mot.toLowerCase() });
+  repond(p, SANS_MOT());
 }
 
 let nomDit = -99999;
 
 /** Un message du chat. Renvoie vrai s'il va répondre. */
-export function ecoute(p, texte) {
+export function ecoute(p, texte, reprise = false) {
   const t = texte.replace(/§./g, "").trim();
   if (!t || t.startsWith("/") || !ecouteActive()) return false;
-  const n = normalise(t);
+  const n = deplie(normalise(t));
   const f = fil(p);
-  f.phrases = [...f.phrases, t].slice(-8);
+  if (!reprise) f.phrases = [...f.phrases, t].slice(-8);
   if (enCrise(p)) {
     // le pont a déjà changé sa phrase ; sans lui, null le coupe
     if (!pont) dis(T("TAIS-TOI."));
     return true;
   }
-  const lui = pourLui(p, n);
+  const lui = reprise || pourLui(p, n, /\?\s*$/.test(t));
   const vexation = insulte(n);
   if (!lui) {
-    if (etat.phase < 4 || !chance(vexation ? 0.3 : 0.07)) return false;
-    repond(p, vexation ? ["garde tes mots pour moi.", "vous vous disputez.|c'est bien."] : ["je lis aussi, vous savez.", "{a} ne te répondra pas.", "« {t} »"], { t: t.slice(0, 60) });
+    // les joueurs parlent entre eux : il ne s'en mêle que s'ils s'insultent, et rarement
+    if (etat.phase < 4 || !vexation || !chance(0.2)) return false;
+    repond(p, ["garde tes mots pour moi.", "vous vous disputez.|c'est bien."]);
     return true;
   }
   rancune(p, (r) => ({ n: r.n + 1 }));
@@ -320,15 +403,27 @@ export function ecoute(p, texte) {
       repond(p, r);
       return true;
     }
-    if (!q.redit) {
+    // il a changé de sujet : on lui répond sur ce sujet-là
+    if (!q.redit && !/\?\s*$/.test(t) && !sujet(p, n)) {
       q.redit = true;
       repond(p, ["réponds à la question.", "ce n'est pas ce que j'ai demandé."]);
       return true;
     }
     f.question = undefined;
   }
-  // il finit sa phrase avant de répondre à autre chose
-  if (system.currentTick < f.occupe) return true;
+  // il finit sa phrase, puis répond au dernier message reçu entre-temps
+  if (system.currentTick < f.occupe) {
+    const libre = !f.attend;
+    f.attend = t;
+    if (libre) {
+      apres(f.occupe - system.currentTick + 2, "message en attente", () => {
+        const x = f.attend;
+        f.attend = undefined;
+        if (x && p.isValid && !enCrise(p)) ecoute(p, x, true);
+      });
+    }
+    return true;
+  }
   if (PROVOCATION.test(n)) {
     f.colere += 16;
     repond(p, ["d'accord.", "tu l'as écrit. c'est comme signer.", "j'arrive."]);
@@ -339,17 +434,17 @@ export function ecoute(p, texte) {
     repond(p, ["tu l'as déjà écrit.", "trois fois la même phrase.|qui de nous deux est le programme ?"]);
     return true;
   }
-  const s = SUJETS.find(([r]) => r.test(n));
+  f.texte = t;
+  f.mots = Object.fromEntries(t.toLowerCase().split(/[\s,.;:!?()«»"'’]+/).map((m) => [normalise(m), m]));
+  const s = sujet(p, n);
   if (s) {
     const objet = p.getComponent("minecraft:equippable")?.getEquipment(/** @type {any} */ ("Mainhand"))?.typeId.replace(/^.*:/, "").replaceAll("_", " ") ?? T("rien");
     const h = habitude(p);
-    repond(p, s[1].filter((x) => h || !x.includes("{habitude}")), { objet, habitude: h });
-    s[2]?.(p);
+    repond(p, s.textes.filter((x) => h || !x.includes("{habitude}")), { objet, habitude: h, ...s.plus });
+    s.action?.(p, n);
     return true;
   }
-  // de temps en temps, c'est lui qui pose la question
-  if (chance(0.14)) return interroge(p);
-  repond(p, /\?\s*$/.test(t) ? QUESTIONS : RESTE, { t: t.slice(0, 60) });
+  faute(p, t, n);
   return true;
 }
 

@@ -6,7 +6,7 @@
 
 A slow-burn horror add-on for Minecraft Bedrock, for solo and multiplayer. It starts with a noise under the ground. A few hours later, something is answering you in the chat.
 
-> 🧪 **Beta:** version 1.7.1 was only checked in a simulator so far, not yet in a full real game. Expect bugs, and please report them in the [Issues](https://github.com/satan-0nv/monde0/issues).
+> 🧪 **Beta:** version 1.7.2 was only checked in a simulator so far, not yet in a full real game. Expect bugs, and please report them in the [Issues](https://github.com/satan-0nv/monde0/issues).
 
 > ⚠️ **Warning:** flashing lights, sudden images, screams, loud sounds, total darkness. **Not suitable for people with photosensitive epilepsy.** Not recommended for children.
 > The add-on also shows fake errors, fake disconnections and fake chat messages. Everything stays inside the game: it does not read your files or touch your account.
@@ -61,6 +61,7 @@ The recipes from the wardrobe down are also in **Elias' Archive**, in game.
 | `/monde0:options` | Speed, volume, jumpscares, flashes, language, block changes… |
 | `/monde0:phase 0-7` | Jump to a phase |
 | `/monde0:monster`, `/monde0:event`, `/monde0:place`, `/monde0:jumpscare` | Trigger something |
+| `/monde0:book` | Get Elias' Archive again if you lost it |
 | `/monde0:clean` | Remove the creatures and restore the terrain |
 
 ## Credits
